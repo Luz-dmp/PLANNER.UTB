@@ -36,7 +36,6 @@
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
     }
 
     header {
@@ -81,10 +80,7 @@
     .btn-outline { background: rgba(255,255,255,0.8); border: 1px solid var(--stroke); color: var(--text); }
     .btn-outline:hover { background: white; transform: translateY(-1px); }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--lav), #9f85f5); color: white;
-      box-shadow: 0 5px 14px rgba(161,140,250,0.25);
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--lav), #9f85f5); color: white; box-shadow: 0 5px 14px rgba(161,140,250,0.25); }
     .btn-primary:hover { transform: translateY(-1.5px); box-shadow: 0 8px 20px rgba(161,140,250,0.35); }
 
     .btn-danger { background: rgba(250,80,110,0.09); color: #d32f2f; border: 1px solid rgba(244,67,54,0.2); }
@@ -113,129 +109,99 @@
     h2 { font-family: 'Unbounded', cursive; font-size: 19px; margin-bottom: 8px; }
     .subtitle { color: var(--muted); font-weight: 600; font-size: 13px; }
 
-    /* HORARIO RESPONSIVE */
+    /* HORARIO - Diseño adaptable: vertical en móvil */
     .calendar-wrap {
       margin-top: 14px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
       border-radius: var(--radius);
       border: 1px solid var(--stroke);
       background: rgba(255,255,255,0.65);
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: 54px repeat(6, minmax(120px, 1fr));
-      min-width: 780px;
-    }
-
-    .cal-head {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(253,250,255,0.94); backdrop-filter: blur(12px);
-    }
-
-    .cal-head .cell {
-      padding: 10px 6px; font-weight: 700; color: var(--muted);
-      font-size: 12px; text-align: center; border-bottom: 1px solid var(--stroke);
-    }
-
-    .time-cell { justify-content: flex-end; padding-right: 8px; color: var(--muted); font-weight: 700; font-size: 12px; }
-
-    .day-col { position: relative; min-height: 720px; border-right: 1px solid var(--stroke); }
-
-    .hour-row { height: 44px; border-bottom: 1px dashed rgba(140,110,200,0.14); }
-
-    .class-block {
-      position: absolute; left: 6px; right: 6px;
-      border-radius: 14px; padding: 8px 10px; color: #1e1435;
-      font-weight: 700; font-size: 13px;
-      box-shadow: 0 8px 20px rgba(80,40,140,0.14);
-      border: 1px solid rgba(255,255,255,0.7);
-      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
       overflow: hidden;
     }
 
-    .class-block:hover { transform: scale(1.02); box-shadow: 0 12px 28px rgba(80,40,140,0.20); }
-
-    .class-block .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; flex-wrap: wrap; }
-
-    .class-block .tag {
-      font-size: 10px; padding: 3px 7px; border-radius: 999px;
-      background: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.85);
-      white-space: nowrap;
+    .week-view {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      padding: 12px;
     }
 
-    @media (max-width: 768px) {
-      .cal-grid { grid-template-columns: 50px repeat(6, minmax(100px, 1fr)); min-width: 700px; }
-      .cal-head .cell, .time-cell { font-size: 11px; padding: 8px 4px; }
-      .class-block { font-size: 12px; padding: 7px 9px; }
-      .class-block .tag { font-size: 9px; padding: 2px 6px; }
+    .day-column {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      overflow: hidden;
     }
 
-    @media (max-width: 480px) {
-      .cal-grid { grid-template-columns: 44px repeat(6, minmax(80px, 1fr)); min-width: 580px; }
-      .class-block { font-size: 11px; padding: 6px 8px; }
-      .top { flex-direction: column; align-items: flex-start; }
+    .day-header {
+      background: rgba(177,156,249,0.15);
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      border-bottom: 1px solid var(--stroke);
     }
 
-    /* Malla */
-    .semestre {
-      border-radius: var(--radius-lg); border: 1px solid var(--stroke);
-      background: rgba(255,255,255,0.75); padding: 16px;
-      margin-bottom: 18px; box-shadow: var(--shadow-sm);
+    .day-content {
+      padding: 8px;
+      min-height: 300px;
     }
 
+    .class-block {
+      margin: 8px 0;
+      border-radius: 10px;
+      padding: 10px;
+      background: linear-gradient(135deg, var(--lav)88, var(--lav2)cc);
+      color: #1e1435;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(80,40,140,0.15);
+      cursor: pointer;
+    }
+
+    .class-block .name { font-size: 14px; }
+    .class-block .time { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+    .class-block .extra { font-size: 11px; opacity: 0.8; margin-top: 4px; }
+
+    /* Computadora: horizontal */
+    @media (min-width: 901px) {
+      .week-view { grid-template-columns: repeat(6, minmax(160px, 1fr)); min-width: 1000px; }
+      .day-column { min-height: 800px; }
+      .class-block { margin: 6px 0; }
+    }
+
+    /* Móvil: vertical, todo visible deslizando hacia abajo */
+    @media (max-width: 900px) {
+      .week-view {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 10px;
+      }
+      .day-column { width: 100%; }
+      .class-block { margin: 10px 0; }
+    }
+
+    /* Malla y modal */
+    .semestre { border-radius: var(--radius-lg); border: 1px solid var(--stroke); background: rgba(255,255,255,0.75); padding: 16px; margin-bottom: 18px; box-shadow: var(--shadow-sm); }
     .semestre h3 { font-family: 'Unbounded', cursive; font-size: 17px; margin-bottom: 12px; }
-
     .malla-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-
-    .materia {
-      border-radius: 14px; border: 1px solid var(--stroke);
-      background: rgba(240,225,255,0.4); padding: 12px;
-      cursor: pointer; transition: all 0.16s;
-    }
-
+    .materia { border-radius: 14px; border: 1px solid var(--stroke); background: rgba(240,225,255,0.4); padding: 12px; cursor: pointer; transition: all 0.16s; }
     .materia:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-
     .materia.done { background: rgba(177,156,249,0.2); border-color: rgba(177,156,249,0.45); }
     .materia.done .name { text-decoration: line-through; opacity: 0.9; }
     .materia.locked { opacity: 0.5; filter: grayscale(0.4); pointer-events: none; }
-
     .materia .top { display: flex; justify-content: space-between; font-weight: 700; font-size: 12.5px; color: #4a3782; }
     .materia .name { margin-top: 6px; font-weight: 650; line-height: 1.3; font-size: 13.5px; }
 
-    /* Modal */
-    .modal {
-      position: fixed; inset: 0; background: rgba(30,20,60,0.55);
-      display: none; align-items: center; justify-content: center;
-      z-index: 200; padding: 16px;
-    }
-
+    .modal { position: fixed; inset: 0; background: rgba(30,20,60,0.55); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
     .modal.show { display: flex; }
-
-    .modal-box {
-      width: min(580px, 96%); max-height: 90vh; overflow-y: auto;
-      background: var(--card); border-radius: var(--radius-lg);
-      box-shadow: 0 28px 80px rgba(40,20,80,0.26);
-      border: 1px solid rgba(255,255,255,0.65);
-      backdrop-filter: blur(16px); padding: 20px;
-    }
-
+    .modal-box { width: min(580px, 96%); max-height: 90vh; overflow-y: auto; background: var(--card); border-radius: var(--radius-lg); box-shadow: 0 28px 80px rgba(40,20,80,0.26); border: 1px solid rgba(255,255,255,0.65); backdrop-filter: blur(16px); padding: 20px; }
     .modal h3 { font-family: 'Unbounded', cursive; font-size: 20px; margin-bottom: 14px; }
-
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } }
-
     .field { display: flex; flex-direction: column; gap: 5px; }
-
     .field label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-
-    input, select {
-      padding: 10px 12px; border-radius: 12px;
-      border: 1px solid var(--stroke); background: rgba(255,255,255,0.88);
-      font-family: inherit; font-weight: 600; font-size: 14px;
-    }
-
+    input, select { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--stroke); background: rgba(255,255,255,0.88); font-family: inherit; font-weight: 600; font-size: 14px; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
 
     footer { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 13px; font-weight: 600; }
@@ -315,16 +281,7 @@
       </div>
 
       <div class="calendar-wrap">
-        <div class="cal-grid cal-head">
-          <div class="cell">Hora</div>
-          <div class="cell">Lun</div>
-          <div class="cell">Mar</div>
-          <div class="cell">Mié</div>
-          <div class="cell">Jue</div>
-          <div class="cell">Vie</div>
-          <div class="cell">Sáb</div>
-        </div>
-        <div class="cal-grid" id="calBody"></div>
+        <div class="week-view" id="weekView"></div>
       </div>
     </div>
   </section>
@@ -352,13 +309,16 @@
 <input type="file" id="import-file" accept=".json" style="display:none;">
 
 <script>
-const STORAGE_KEY = "utb_lu_planner_v4";
+// ─────────────────────────────────────────────────────────────
+// CONFIGURACIÓN + DATOS
+// ─────────────────────────────────────────────────────────────
 
-const DAYS = ["Lun","Mar","Mié","Jue","Vie","Sáb"];
+const STORAGE_KEY = "utb_lu_planner_v6";
+
+const DAYS = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
 
 const START_HOUR = 6;
 const END_HOUR   = 21;
-const SLOT_HEIGHT = 44;
 
 let malla = [
   {code:"CHUM-H01A",nombre:"TALLER DE COMPRENSIÓN LECTORA",sem:1,cr:2,prereq:[]},
@@ -435,6 +395,7 @@ function saveState() {
   updateQuickStats();
 }
 
+// Tabs
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -455,80 +416,62 @@ function escapeHtml(text) {
   return String(text || "").replace(/[&<>"']/g, m => map[m]);
 }
 
-function hhmmToMin(hhmm) {
-  const [h, m] = hhmm.split(':').map(Number);
-  return h * 60 + m;
-}
-
-function minToTop(minutes) {
-  return ((minutes - START_HOUR * 60) / 60) * SLOT_HEIGHT;
-}
-
 function createId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 }
 
+// Render horario (vertical en móvil)
 function renderHorario() {
-  const body = document.getElementById('calBody');
-  body.innerHTML = '';
+  const view = document.getElementById('weekView');
+  view.innerHTML = '';
 
-  const timeCol = document.createElement('div');
-  timeCol.className = 'day-col';
-  for (let h = START_HOUR; h < END_HOUR; h++) {
-    const row = document.createElement('div');
-    row.className = 'hour-row time-cell';
-    row.textContent = `${String(h).padStart(2,'0')}:00`;
-    timeCol.appendChild(row);
-  }
-  body.appendChild(timeCol);
+  DAYS.forEach((dayName, index) => {
+    const dayNum = index + 1;
+    const column = document.createElement('div');
+    column.className = 'day-column';
 
-  for (let d = 1; d <= 6; d++) {
-    const col = document.createElement('div');
-    col.className = 'day-col';
-    col.dataset.day = d;
-    for (let h = START_HOUR; h < END_HOUR; h++) {
-      const row = document.createElement('div');
-      row.className = 'hour-row';
-      col.appendChild(row);
+    const header = document.createElement('div');
+    header.className = 'day-header';
+    header.textContent = dayName;
+    column.appendChild(header);
+
+    const content = document.createElement('div');
+    content.className = 'day-content';
+
+    const todayClasses = state.clases.filter(c => c.dia === dayNum);
+
+    if (todayClasses.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.padding = '20px';
+      empty.style.textAlign = 'center';
+      empty.style.color = 'var(--muted)';
+      empty.textContent = 'Sin clases este día';
+      content.appendChild(empty);
+    } else {
+      todayClasses.forEach(cl => {
+        const block = document.createElement('div');
+        block.className = 'class-block';
+        block.style.background = `linear-gradient(135deg, ${cl.color || '#b19cf9'}88, ${cl.color || '#b19cf9'}cc)`;
+        block.innerHTML = `
+          <div class="name">${escapeHtml(cl.nombre)}</div>
+          <div class="time">${cl.inicio} - ${cl.fin}</div>
+          <div class="extra">
+            ${escapeHtml(cl.salon || '')} 
+            ${cl.profe ? ' • ' + escapeHtml(cl.profe) : ''}
+            ${cl.nota ? '<br>' + escapeHtml(cl.nota) : ''}
+          </div>
+        `;
+        block.onclick = () => openClassModal(cl.id);
+        content.appendChild(block);
+      });
     }
-    body.appendChild(col);
-  }
 
-  state.clases.forEach(cl => renderOneClass(cl));
+    column.appendChild(content);
+    view.appendChild(column);
+  });
 }
 
-function renderOneClass(cl) {
-  const col = document.querySelector(`.day-col[data-day="${cl.dia}"]`);
-  if (!col) return;
-
-  const startMin = hhmmToMin(cl.inicio);
-  const endMin   = hhmmToMin(cl.fin);
-  const topPx    = minToTop(startMin);
-  const heightPx = Math.max(44, ((endMin - startMin) / 60) * SLOT_HEIGHT);
-
-  const block = document.createElement('div');
-  block.className = 'class-block';
-  block.style.top    = topPx + 'px';
-  block.style.height = heightPx + 'px';
-  block.style.background = `linear-gradient(135deg, ${cl.color || '#b19cf9'}88, ${cl.color || '#b19cf9'}cc)`;
-
-  block.innerHTML = `
-    <div class="top">
-      <div>${escapeHtml(cl.nombre)}</div>
-      <div class="tag">${escapeHtml(cl.salon || '—')}</div>
-    </div>
-    <div style="margin-top:4px; font-size:12px; opacity:0.9;">
-      ${cl.inicio} – ${cl.fin} • ${escapeHtml(cl.profe || '—')}
-    </div>
-    <div style="margin-top:4px; font-size:11px; opacity:0.7;">
-      ${escapeHtml(cl.nota || '')}
-    </div>
-  `;
-
-  block.onclick = () => openClassModal(cl.id);
-  col.appendChild(block);
-}
-
+// Modal clase (agregar/editar)
 function openClassModal(editId = null) {
   let cl = editId ? state.clases.find(c => c.id === editId) : null;
 
@@ -567,7 +510,7 @@ window.deleteClass = id => {
 
 window.saveClass = isEdit => {
   const nombre = document.getElementById('c-nombre').value.trim();
-  if (!nombre) return alert("Falta el nombre");
+  if (!nombre) return alert("Falta el nombre de la materia");
   const payload = {
     id: isEdit ? state.clases.find(c => c.nombre === nombre)?.id || createId() : createId(),
     nombre,
@@ -579,7 +522,7 @@ window.saveClass = isEdit => {
     profe: document.getElementById('c-profe').value.trim(),
     nota: document.getElementById('c-nota').value.trim()
   };
-  if (hhmmToMin(payload.fin) <= hhmmToMin(payload.inicio)) return alert("Hora final debe ser mayor");
+  if (payload.fin <= payload.inicio) return alert("La hora final debe ser mayor a la inicial");
   if (isEdit) {
     const idx = state.clases.findIndex(c => c.id === payload.id);
     if (idx !== -1) state.clases[idx] = payload;
@@ -612,7 +555,10 @@ function renderMalla() {
       const el = document.createElement('div');
       el.className = `materia${done ? ' done' : ''}${!unlocked && !done ? ' locked' : ''}`;
       el.innerHTML = `
-        <div class="top"><span>${escapeHtml(mat.code)}</span><span>${mat.cr ? mat.cr + ' cr' : ''}</span></div>
+        <div class="top">
+          <span>${escapeHtml(mat.code)}</span>
+          <span>${mat.cr ? mat.cr + ' cr' : ''}</span>
+        </div>
         <div class="name">${escapeHtml(mat.nombre)}</div>
       `;
       el.onclick = () => {
@@ -621,7 +567,7 @@ function renderMalla() {
         } else if (unlocked) {
           state.aprobadas.push(mat.code);
         } else {
-          alert("Faltan prerrequisitos: " + (mat.prereq || []).join(", "));
+          alert("Faltan prerrequisitos:\n" + (mat.prereq || []).join(", "));
           return;
         }
         saveState();
@@ -629,7 +575,7 @@ function renderMalla() {
       };
       el.oncontextmenu = e => {
         e.preventDefault();
-        alert("Prerrequisitos: " + ((mat.prereq || []).length ? mat.prereq.join(", ") : "Ninguno"));
+        alert("Prerrequisitos:\n" + ((mat.prereq || []).length ? mat.prereq.join(", ") : "Ninguno"));
       };
       grid.appendChild(el);
     });
@@ -690,6 +636,7 @@ function closeModal() {
   document.getElementById('modal').classList.remove('show');
 }
 
+// Inicio
 loadState();
 renderHorario();
 renderMalla();
